@@ -1726,6 +1726,7 @@ function SiteFooter() {
         <div className="mx-auto flex max-w-[1540px] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <span>Copyright 2026 RIVAADO</span>
           <span>Terms and Conditions | Privacy Policy</span>
+          <a href="https://triskelion.vercel.app" target="_blank" rel="noopener noreferrer" className="text-white/55 underline underline-offset-2 transition-colors hover:text-white/80">Website by Triskelion Inc.</a>
         </div>
       </div>
     </footer>
