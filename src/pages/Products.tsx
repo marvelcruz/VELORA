@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { itemsFor, subsectionConfig, type CatalogItem, type ProductKind } from '../catalog'
 import { Media } from '../components/Media'
+import { SuitRail } from '../components/SuitRail'
 import type { MediaItem, SiteContent } from '../content'
 import { Link } from '../router'
 
@@ -13,6 +14,8 @@ export function Products({ section, sub, catalog, content }: { section: ProductK
   const category = categories.find((item) => item.id === sub) || categories[0] || subsectionConfig[section][0]
   const looks = itemsFor(catalog, section, category.id)
 
+  const rail = section === 'men' && category.id === 'suits'
+
   return (
     <div className="bg-[#f6f4ef] pt-[72px]">
       <nav aria-label={`${titles[section]} categories`} className="sticky top-[72px] z-30 border-b border-black/10 bg-[#f6f4ef]/95 backdrop-blur-md">
@@ -22,9 +25,10 @@ export function Products({ section, sub, catalog, content }: { section: ProductK
           ))}
         </div>
       </nav>
+      {rail && <SuitRail />}
       {looks.length
-        ? <LookViewer key={`${section}/${category.id}`} looks={looks} category={category.label} extra={content.product_media.items} />
-        : (
+        ? <LookViewer key={`${section}/${category.id}`} looks={looks} category={category.label} extra={content.product_media.items} Title={rail ? 'h2' : 'h1'} />
+        : !rail && (
           <div className="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
             <h1 className="serif text-5xl tracking-[-0.05em]">{category.label}</h1>
             <p className="mt-4 max-w-md text-black/65">No looks to show here yet. Tell us what you have in mind and we can talk it through.</p>
@@ -35,9 +39,10 @@ export function Products({ section, sub, catalog, content }: { section: ProductK
   )
 }
 
-function LookViewer({ looks, category, extra }: { looks: CatalogItem[]; category: string; extra: Record<string, MediaItem[]> }) {
+function LookViewer({ looks, category, extra, Title }: { looks: CatalogItem[]; category: string; extra: Record<string, MediaItem[]>; Title: 'h1' | 'h2' }) {
   const [lookIndex, setLookIndex] = useState(0)
   const [mediaIndex, setMediaIndex] = useState(0)
+  const viewer = useRef<HTMLElement>(null)
   const look = looks[Math.min(lookIndex, looks.length - 1)]
   const media: MediaItem[] = [{ url: look.imageUrl, type: 'image' }, ...(extra[look.id] || [])]
   const shown = media[Math.min(mediaIndex, media.length - 1)]
@@ -45,10 +50,10 @@ function LookViewer({ looks, category, extra }: { looks: CatalogItem[]; category
 
   return (
     <>
-      <section className="mx-auto grid max-w-[1600px] lg:min-h-[720px] lg:grid-cols-[0.8fr_1.2fr]">
+      <section ref={viewer} className="mx-auto grid max-w-[1600px] scroll-mt-[125px] lg:min-h-[720px] lg:grid-cols-[0.8fr_1.2fr]">
         <div className="order-2 flex items-center px-6 py-14 sm:px-10 lg:order-1 lg:px-16">
           <div className="w-full max-w-[600px]">
-            <h1 className="serif text-[clamp(3rem,5.4vw,6.4rem)] leading-[0.9] tracking-[-0.06em]">{look.label}</h1>
+            <Title className="serif text-[clamp(3rem,5.4vw,6.4rem)] leading-[0.9] tracking-[-0.06em]">{look.label}</Title>
             <p className="mt-7 max-w-[500px] text-base leading-7 text-black/70">{look.description}</p>
             {look.priceTop && <p className="mt-6 text-base font-medium">{look.priceTop} <span className="font-normal text-black/60">{look.priceBottom}</span></p>}
             <Link to={`/book?look=${encodeURIComponent(look.name)}`} className="mt-8 inline-block rounded-full bg-[#171719] px-7 py-3.5 text-sm font-medium text-white">Book a fitting</Link>
@@ -85,7 +90,7 @@ function LookViewer({ looks, category, extra }: { looks: CatalogItem[]; category
             <h2 className="serif text-[clamp(2.3rem,3.8vw,4.2rem)] tracking-[-0.05em]">More {category.toLowerCase()}</h2>
             <div className="mt-7 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
               {looks.map((item, index) => (
-                <button type="button" key={item.id} aria-pressed={index === lookIndex} onClick={() => { select(index); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="text-left">
+                <button type="button" key={item.id} aria-pressed={index === lookIndex} onClick={() => { select(index); viewer.current?.scrollIntoView({ behavior: 'smooth' }) }} className="text-left">
                   <img src={item.imageUrl} alt="" loading="lazy" className={`aspect-[0.78] w-full border-2 bg-[#eeeae2] object-cover object-top ${index === lookIndex ? 'border-black' : 'border-transparent'}`} />
                   <span className="mt-3 block text-[16px] font-medium tracking-[-0.025em]">{item.label}</span>
                   <span className="mt-1 block text-sm text-black/60">{item.priceTop}</span>
