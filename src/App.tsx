@@ -108,6 +108,7 @@ export default function App() {
   const [isMobile, setIsMobile] = useState(false)
   const [catalog, setCatalog] = useState<CatalogItem[]>(seedCatalog)
   const [siteCopy, setSiteCopy] = useState<SiteCopy>(defaultSiteCopy)
+  const [homeScrolled, setHomeScrolled] = useState(false)
   const [audience, setAudience] = useState<'men' | 'women'>(() => getInitialSection() === 'women' ? 'women' : 'men')
 
   useEffect(() => {
@@ -118,7 +119,12 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const onHash = () => setActiveSection(getInitialSection())
+    const onHash = () => {
+      const section = getInitialSection()
+      if (section === 'women') setAudience('women')
+      if (section === 'men' || section === 'home') setAudience('men')
+      setActiveSection(section)
+    }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
@@ -172,16 +178,16 @@ export default function App() {
     return <main className="h-[100svh] w-full overflow-hidden"><Admin onExit={() => go('home')} /></main>
   }
 
-  const headerMode = activeSection === 'home' ? 'light' : 'dark'
+  const headerMode = activeSection === 'home' && !homeScrolled ? 'light' : 'dark'
 
   return (
     <main className="relative h-[100svh] w-full overflow-hidden bg-black" style={{ fontFamily: "'Inter', sans-serif" }}>
       <Header activeSection={activeSection} audience={audience} mode={headerMode} onNavigate={go} />
       <div className="absolute inset-0">
-        <Screen active={activeSection === 'home'}><HomeScreen isMobile={isMobile} onExplore={() => go('men')} onNavigate={go} copy={siteCopy} /></Screen>
+        <Screen active={activeSection === 'home'}><HomeScreen isMobile={isMobile} onExplore={() => go('men')} onNavigate={go} copy={siteCopy} onScrolledChange={setHomeScrolled} /></Screen>
         <Screen active={activeSection === 'about'}><AboutScreen /></Screen>
-        <Screen active={activeSection === 'men'}><ProductShowcase section="men" catalog={catalog} /></Screen>
-        <Screen active={activeSection === 'women'}><ProductShowcase section="women" catalog={catalog} /></Screen>
+        <Screen active={activeSection === 'men'}><ProductShowcase section="men" catalog={catalog} onBook={() => go('contact')} /></Screen>
+        <Screen active={activeSection === 'women'}><ProductShowcase section="women" catalog={catalog} onBook={() => go('contact')} /></Screen>
         <Screen active={activeSection === 'accessories'}><AccessoriesScreen onNavigate={go} /></Screen>
         <Screen active={activeSection === 'samples'}><SamplesScreen onNavigate={go} /></Screen>
         <Screen active={activeSection === 'contact'}><ContactScreen onBack={() => go('accessories')} /></Screen>
@@ -709,10 +715,10 @@ function WomenDrawerPanel({ active, onNavigate }: { active: string; onNavigate: 
 }
 
 function Screen({ active, children }: { active: boolean; children: ReactNode }) {
-  return <section className={`absolute inset-0 transition duration-500 ${active ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden={!active}>{children}</section>
+  return <section className={`absolute inset-0 transition-all duration-500 ${active ? 'pointer-events-auto visible opacity-100' : 'pointer-events-none invisible opacity-0'}`} aria-hidden={!active}>{children}</section>
 }
 
-function HomeScreen({ isMobile, onExplore, onNavigate, copy }: { isMobile: boolean; onExplore: () => void; onNavigate: (section: SectionKey) => void; copy: SiteCopy }) {
+function HomeScreen({ isMobile, onExplore, onNavigate, copy, onScrolledChange }: { isMobile: boolean; onExplore: () => void; onNavigate: (section: SectionKey) => void; copy: SiteCopy; onScrolledChange: (scrolled: boolean) => void }) {
   const src = isMobile ? heroVideo.mobile : heroVideo.desktop
   const poster = isMobile ? heroVideo.mobilePoster : heroVideo.poster
   const categoryRail = useRef<HTMLDivElement>(null)
@@ -726,7 +732,7 @@ function HomeScreen({ isMobile, onExplore, onNavigate, copy }: { isMobile: boole
   }
 
   return (
-    <div className="h-full w-full overflow-y-auto bg-white text-black">
+    <div onScroll={(event) => onScrolledChange(event.currentTarget.scrollTop > Math.max(event.currentTarget.clientHeight, 620) - 120)} className="h-full w-full overflow-y-auto bg-white text-black">
       <section className="relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-black text-white">
         <video
           key={src}
@@ -1886,7 +1892,7 @@ function ConfiguratorDemo() {
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (true || !isVisible || !pageVisible || prefersReducedMotion) return
+    if (!isVisible || !pageVisible || prefersReducedMotion) return
 
     const active = configuratorTimeline[step]
     setPanel(active.panel)
@@ -2203,9 +2209,9 @@ function SuitPreview({
 
 function AboutScreen() {
   return (
-    <div className="relative flex h-full w-full items-center overflow-hidden bg-[#ebe7dc] px-5 pt-24 text-black sm:px-10 sm:pt-28">
+    <div className="relative flex h-full w-full overflow-y-auto bg-[#ebe7dc] px-5 pb-10 pt-[150px] text-black sm:px-10">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,rgba(255,255,255,0.65),transparent_34%),radial-gradient(circle_at_75%_70%,rgba(202,161,73,0.18),transparent_28%)]" />
-      <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div className="relative m-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
           <p className="mb-4 text-xs font-black uppercase tracking-[0.34em] text-black/48">About Rivaado</p>
           <h2 className="max-w-3xl text-5xl leading-[0.9] tracking-[-0.04em] text-black sm:text-7xl" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>Seventy years of cloth, cut and quiet confidence.</h2>
@@ -2302,7 +2308,7 @@ function AccessoriesScreen({ onNavigate }: { onNavigate: (section: SectionKey) =
   )
 }
 
-function ProductShowcase({ section, catalog }: { section: ProductKind; catalog: CatalogItem[] }) {
+function ProductShowcase({ section, catalog, onBook }: { section: ProductKind; catalog: CatalogItem[]; onBook: () => void }) {
   const [subIndex, setSubIndex] = useState(0)
   const [lookIndex, setLookIndex] = useState(0)
   const subsections = subsectionConfig[section]
@@ -2320,7 +2326,7 @@ function ProductShowcase({ section, catalog }: { section: ProductKind; catalog: 
 
   return (
     <div className="h-full w-full overflow-y-auto bg-[#f6f4ef] pt-[118px] text-[#171719] md:pt-[104px]">
-      <div className="sticky top-[118px] z-30 border-y border-black/8 bg-[#f6f4ef]/95 px-5 backdrop-blur-md md:top-[104px] sm:px-8 lg:px-10">
+      <div className="sticky top-0 z-30 border-y border-black/8 bg-[#f6f4ef]/95 px-5 backdrop-blur-md sm:px-8 lg:px-10">
         <div className="mx-auto flex max-w-[1540px] items-center gap-7 overflow-x-auto py-4 [scrollbar-width:none]">
           <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.24em] text-black/32">{eyebrow}</span>
           {subsections.map((item, index) => (
@@ -2356,7 +2362,7 @@ function ProductShowcase({ section, catalog }: { section: ProductKind; catalog: 
                 <p className="mt-7 max-w-[500px] text-[15px] leading-7 text-black/62 sm:text-base">{activeLook.description}</p>
 
                 <div className="mt-9 flex flex-wrap items-center gap-4">
-                  <button type="button" className="rounded-full bg-[#171719] px-7 py-3.5 text-sm font-medium text-white">Book fitting</button>
+                  <button type="button" onClick={onBook} className="rounded-full bg-[#171719] px-7 py-3.5 text-sm font-medium text-white">Book fitting</button>
                   <div className="text-sm text-black/48">
                     <div className="text-[10px] uppercase tracking-[0.18em]">Starting at</div>
                     <div className="mt-1 font-medium text-black">{activeLook.priceTop} <span className="text-black/42">{activeLook.priceBottom}</span></div>
@@ -2438,9 +2444,9 @@ function RunwayImage({ look, darkText }: { look: CatalogItem; darkText: boolean 
 
 function ContactScreen({ onBack }: { onBack: () => void }) {
   return (
-    <div className="relative flex h-full w-full items-center overflow-hidden bg-[#111] px-5 pt-24 text-white sm:px-10 sm:pt-28">
+    <div className="relative flex h-full w-full overflow-y-auto bg-[#111] px-5 pb-10 pt-[150px] text-white sm:px-10">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(215,0,85,0.25),transparent_35%),radial-gradient(circle_at_18%_88%,rgba(202,161,73,0.16),transparent_28%)]" />
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative m-auto max-w-6xl">
         <p className="mb-4 text-xs font-black uppercase tracking-[0.34em] text-white/50">Book fitting</p>
         <h2 className="max-w-4xl text-5xl leading-[0.9] tracking-[-0.04em] text-white sm:text-8xl" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>Begin your bespoke fitting.</h2>
         <p className="mt-7 max-w-xl text-base font-semibold leading-8 text-white/62">Men, women and accessories by appointment. Calgary bespoke tailoring, ceremonial wear and refined finishing details.</p>
