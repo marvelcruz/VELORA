@@ -1,4 +1,3 @@
-export type SectionKey = 'home' | 'about' | 'men' | 'women' | 'accessories' | 'samples' | 'contact' | 'admin'
 export type ProductKind = 'men' | 'women' | 'accessories'
 export type TextMode = 'light' | 'dark'
 
@@ -79,11 +78,11 @@ export const seedCatalog: CatalogItem[] = [
   item('men-coat-leather','men','overcoats','Leather Sleeve Coat','Mixed Coat','Texture mix.\nStrong craft.','A textured coat with leather sleeves, clean shirt styling and bespoke finishing details.','FROM $1,650','OUTERWEAR','#b89a78','rgba(255,255,255,0.38)','dark','/looks/look-08-leather-sleeve-coat.webp',20),
   item('men-ceremony','men','ceremonial','Pattern Ceremony Tuxedo','Ceremony','Formal pattern.\nEvent presence.','A patterned tuxedo direction for ceremonial entrances, formal evenings and statement dressing.','FROM $1,800','CEREMONY','#1a1a1a','rgba(255,255,255,0.18)','light','/looks/look-09-blue-scarf-shirt.webp',10),
 
-  item('women-pantsuit-burgundy','women','pantsuits','Burgundy Tailored Set','Pantsuit','Sharp shape.\nRich tone.','A burgundy tailored women’s look with embroidered layers and polished editorial attitude.','FROM $1,100','CUSTOM FIT','#7f172b','rgba(255,255,255,0.25)','light','/looks/look-10-gold-couture.webp',10),
-  item('women-skirt-burgundy','women','skirt-suits','Burgundy Skirt Set','Skirt Suit','Structured skirt.\nLuxury layer.','A burgundy skirt-suit direction with a tailored jacket and embroidered statement detailing.','FROM $980','BESPOKE SET','#7f172b','rgba(255,255,255,0.25)','light','/looks/look-10-gold-couture.webp',10),
-  item('women-dress-burgundy','women','dresses','Burgundy Dress Styling','Dress','Rich color.\nEvent ready.','A dress-led women’s look inspired by the burgundy tailored set and ceremonial detailing.','FROM $1,200','OCCASION WEAR','#7f172b','rgba(255,255,255,0.25)','light','/looks/look-10-gold-couture.webp',10),
-  item('women-blouse-burgundy','women','blouses','Printed Burgundy Blouse','Blouse','Patterned top.\nClean polish.','A blouse-and-jacket styling direction using the burgundy patterned top as the focal detail.','FROM $260','MADE TO FIT','#7f172b','rgba(255,255,255,0.25)','light','/looks/look-10-gold-couture.webp',10),
-  item('women-coat-burgundy','women','coats','Burgundy Embroidered Coat','Coat','Luxury layer.\nCeremony ready.','A structured burgundy embroidered coat for statement entrances and formal occasions.','FROM $1,450','OUTERWEAR','#7f172b','rgba(255,255,255,0.25)','light','/looks/look-10-gold-couture.webp',10),
+  item('women-pantsuit-burgundy','women','pantsuits','Embroidered Tailored Set','Pantsuit','Sharp shape.\nRich detail.','A tailored women’s look with embroidered layers and polished editorial attitude.','FROM $1,100','CUSTOM FIT','#7f172b','rgba(255,255,255,0.25)','light','/looks/look-10-gold-couture.webp',10),
+  item('women-skirt-burgundy','women','skirt-suits','Embroidered Skirt Set','Skirt Suit','Structured skirt.\nLuxury layer.','A skirt-suit direction with a tailored jacket and embroidered statement detailing.','FROM $980','BESPOKE SET','#7f172b','rgba(255,255,255,0.25)','light','/looks/look-10-gold-couture.webp',10),
+  item('women-dress-burgundy','women','dresses','Embroidered Dress Styling','Dress','Rich detail.\nEvent ready.','A dress-led women’s look inspired by embroidered tailoring and ceremonial detailing.','FROM $1,200','OCCASION WEAR','#7f172b','rgba(255,255,255,0.25)','light','/looks/look-10-gold-couture.webp',10),
+  item('women-blouse-burgundy','women','blouses','Embroidered Blouse','Blouse','Patterned top.\nClean polish.','A blouse-and-jacket styling direction using a patterned top as the focal detail.','FROM $260','MADE TO FIT','#7f172b','rgba(255,255,255,0.25)','light','/looks/look-10-gold-couture.webp',10),
+  item('women-coat-burgundy','women','coats','Gold Embroidered Coat','Coat','Luxury layer.\nCeremony ready.','A structured gold embroidered coat for statement entrances and formal occasions.','FROM $1,450','OUTERWEAR','#7f172b','rgba(255,255,255,0.25)','light','/looks/look-10-gold-couture.webp',10),
 
   item('acc-shoes','accessories','shoes','Formal Shoes','Shoes','Grounded finish.\nPolished step.','A polished footwear finish for complete bespoke styling.','FROM $280','PAIR','#111827','rgba(255,255,255,0.18)','light','/looks/look-06-navy-open-suit.webp',10),
   item('acc-tie-scarf','accessories','ties','Silk Scarf Tie','Tie / Scarf','Neck detail.\nSoft movement.','Scarf and tie styling for shirts, tuxedos and relaxed evening dressing.','FROM $120','SILK','#0d72ad','rgba(255,255,255,0.20)','light','/looks/look-04-blue-shirt-scarf.webp',10),
@@ -94,12 +93,6 @@ export const seedCatalog: CatalogItem[] = [
   item('acc-lapel-white','accessories','lapel-pins','White Flower Lapel','Lapel Flower','Soft accent.\nClean finish.','A white floral lapel detail for lighter jackets and softer formal styling.','FROM $95','DETAIL','#efc5c9','rgba(255,255,255,0.45)','dark','/looks/look-03-pastel-pink-suit.webp',10),
   item('acc-lapel-red','accessories','lapel-pins','Red Flower Lapel','Lapel Pin','Statement flower.\nLuxury touch.','Floral lapel accents, brooches and finishing pieces for suits and ceremonial looks.','FROM $85','DETAIL','#057894','rgba(255,255,255,0.18)','light','/looks/look-07-teal-shirt-vest.webp',20),
 ]
-
-export const sectionSizes: Record<ProductKind, string[]> = {
-  men: ['S','M','L','XL'],
-  women: ['XS','S','M','L'],
-  accessories: ['One','Pair','Set','Custom'],
-}
 
 export function itemsFor(catalog: CatalogItem[], section: ProductKind, subsection: string) {
   return catalog

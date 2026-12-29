@@ -1,0 +1,16 @@
+{
+  "/": { "title": "Rivaado | Bespoke Tailoring in Calgary", "description": "Custom suits, tuxedos, coats and women's tailoring in Calgary, made around you. Book a fitting with Rivaado." },
+  "/men": { "title": "Men's Bespoke Tailoring | Rivaado Calgary", "description": "Custom suits, shirts, tuxedos and overcoats for men, by appointment in Calgary." },
+  "/men/suits": { "title": "Custom Suits in Calgary | Rivaado", "description": "Bespoke suits cut around you. See the looks and book a fitting in Calgary." },
+  "/men/shirts": { "title": "Custom Shirts in Calgary | Rivaado", "description": "Made-to-fit shirts in statement and classic styles. Book a fitting in Calgary." },
+  "/men/tuxedos": { "title": "Custom Tuxedos in Calgary | Rivaado", "description": "Bespoke tuxedos for weddings and black-tie evenings. Book a fitting in Calgary." },
+  "/men/overcoats": { "title": "Custom Overcoats in Calgary | Rivaado", "description": "Tailored overcoats and long layers. Book a fitting in Calgary." },
+  "/men/ceremonial": { "title": "Ceremonial Wear in Calgary | Rivaado", "description": "Tailored ceremonial wear for formal occasions. Book a fitting in Calgary." },
+  "/women": { "title": "Women's Bespoke Tailoring | Rivaado Calgary", "description": "Pantsuits, skirt suits, dresses, blouses and coats for women, by appointment in Calgary." },
+  "/weddings": { "title": "Wedding Suits and Tuxedos in Calgary | Rivaado", "description": "Tailoring for weddings and ceremonies. Tell Rivaado your date and book a fitting in Calgary." },
+  "/accessories": { "title": "Accessories | Rivaado Calgary", "description": "Ties, cuffs, belts, pocket squares and lapel pins to finish the look." },
+  "/how-it-works": { "title": "How It Works | Rivaado Bespoke Tailoring", "description": "How a Rivaado garment comes together, from choosing a direction to the finishing details." },
+  "/samples": { "title": "Fabric Samples | Rivaado", "description": "Browse Rivaado fabrics and request samples before your fitting." },
+  "/about": { "title": "About Rivaado | Family Tailoring", "description": "The story of the Rivaado house, from family tailoring to bespoke wear in Calgary." },
+  "/book": { "title": "Book a Fitting in Calgary | Rivaado", "description": "Tell Rivaado what you need and request a bespoke fitting in Calgary." }
+}
