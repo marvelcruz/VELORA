@@ -48,9 +48,9 @@ export function Header({ path }: { path: string }) {
             <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="flex h-11 w-11 items-center lg:hidden">
               <Menu size={25} strokeWidth={1.5} />
             </button>
-            <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
+            <nav aria-label="Main" className="hidden items-center gap-4 lg:flex xl:gap-6">
               {links.map((link) => (
-                <Link key={link.to} to={link.to} aria-current={path === link.to ? 'page' : undefined} className={`border-b pb-0.5 text-[14px] font-medium tracking-[-0.01em] ${path === link.to ? 'border-current' : 'border-transparent hover:border-current'}`}>{link.label}</Link>
+                <Link key={link.to} to={link.to} aria-current={path === link.to ? 'page' : undefined} className={`whitespace-nowrap border-b pb-0.5 text-[13px] xl:text-[14px] font-medium tracking-[-0.01em] ${path === link.to ? 'border-current' : 'border-transparent hover:border-current'}`}>{link.label}</Link>
               ))}
             </nav>
           </div>

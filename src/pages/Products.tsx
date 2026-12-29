@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { itemsFor, subsectionConfig, type CatalogItem, type ProductKind } from '../catalog'
 import { Media } from '../components/Media'
-import { SuitRail } from '../components/SuitRail'
+import { SuitStage } from '../components/SuitStage'
 import type { MediaItem, SiteContent } from '../content'
 import { Link } from '../router'
 
@@ -14,7 +14,7 @@ export function Products({ section, sub, catalog, content }: { section: ProductK
   const category = categories.find((item) => item.id === sub) || categories[0] || subsectionConfig[section][0]
   const looks = itemsFor(catalog, section, category.id)
 
-  const rail = section === 'men' && category.id === 'suits'
+  const stage = section === 'men' && category.id === 'suits'
 
   return (
     <div className="bg-[#f6f4ef] pt-[72px]">
@@ -25,10 +25,10 @@ export function Products({ section, sub, catalog, content }: { section: ProductK
           ))}
         </div>
       </nav>
-      {rail && <SuitRail />}
+      {stage && <SuitStage looks={looks} />}
       {looks.length
-        ? <LookViewer key={`${section}/${category.id}`} looks={looks} category={category.label} extra={content.product_media.items} Title={rail ? 'h2' : 'h1'} />
-        : !rail && (
+        ? <LookViewer key={`${section}/${category.id}`} looks={looks} category={category.label} extra={content.product_media.items} Title={stage ? 'h2' : 'h1'} />
+        : !stage && (
           <div className="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
             <h1 className="serif text-5xl tracking-[-0.05em]">{category.label}</h1>
             <p className="mt-4 max-w-md text-black/65">No looks to show here yet. Tell us what you have in mind and we can talk it through.</p>
