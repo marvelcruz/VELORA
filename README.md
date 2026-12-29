@@ -19,9 +19,9 @@ Open `/admin`, sign in, and choose a tab:
 - **Photos & videos:** the homepage gallery and the main pictures
 - **Text & contact:** homepage text, contact details, social links and reviews
 
-## One-time setup
+## Database
 
-Run `supabase/booking_requests.sql` in the Supabase SQL Editor. Until then, the booking form offers email instead.
+`supabase/booking_requests.sql` is already applied. Supabase pauses free projects that go unused. If the admin page cannot load, open the Supabase dashboard and restore the project.
 
 Saved requests appear in the admin page. The site does not send email alerts.
 

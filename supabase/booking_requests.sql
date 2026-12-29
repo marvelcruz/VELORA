@@ -1,4 +1,4 @@
--- Run once in Supabase: SQL Editor > New query > paste > Run.
+-- Already applied to the live project on 2026-12-28. Safe to run again.
 -- Stores booking requests. Visitors can send one; only admins can read them.
 create table if not exists public.booking_requests (
   id uuid primary key default gen_random_uuid(),
@@ -35,3 +35,9 @@ create policy "Admins can update booking requests" on public.booking_requests
   for update to authenticated
   using (exists (select 1 from public.admin_users a where a.user_id = (select auth.uid())))
   with check (exists (select 1 from public.admin_users a where a.user_id = (select auth.uid())));
+
+-- Allow videos as well as photos, up to 50 MB each.
+update storage.buckets
+set file_size_limit = 52428800,
+    allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'video/mp4', 'video/webm']
+where id = 'rivaado-products';
